@@ -24,7 +24,7 @@
       "viewer", "loading", "error-state", "error-message", "retry-btn",
       "empty-state", "empty-ohlcv-link", "doc", "doc-kicker", "doc-title",
       "doc-badge", "doc-symbol", "doc-path", "doc-raw-link", "copy-link-btn",
-      "doc-content", "doc-nav", "prev-btn", "next-btn"
+      "doc-content", "doc-nav", "key-hint", "prev-btn", "next-btn"
     ].forEach(function (id) {
       var key = id.replace(/-([a-z])/g, function (_m, c) { return c.toUpperCase(); });
       els[key] = $(id);
@@ -216,6 +216,7 @@
     els.docPath.textContent = opts.path || "";
     els.docRawLink.href = encodePath(opts.rawPath || opts.path || "#");
     els.docNav.hidden = !opts.showNav;
+    els.keyHint.hidden = !opts.showNav;
   }
 
   function setNavButtons(date) {
@@ -232,7 +233,8 @@
   }
 
   function renderJournalHeader(j) {
-    var badgeText = j.solid ? "SOLID SETUP" : "NO SOLID SETUP";
+    var unknownVerdict = !j.solid && String(j.verdict || "").toUpperCase() === "UNKNOWN";
+    var badgeText = j.solid ? "SOLID SETUP" : (unknownVerdict ? "REVIEW" : "NO SOLID SETUP");
     var badgeClass = j.solid ? "badge-solid" : "badge-none";
     setHeader({
       kicker: "NEPSE Daily Review",
@@ -427,7 +429,6 @@
     els.filterSelect.addEventListener("change", renderJournalList);
     els.menuToggle.addEventListener("click", toggleSidebar);
     els.navOverlay.addEventListener("click", closeSidebar);
-    els.themeToggle.addEventListener("click", function () { /* handled in setupTheme */ });
     els.retryBtn.addEventListener("click", function () {
       if (state.manifest) route();
       else loadManifest();
