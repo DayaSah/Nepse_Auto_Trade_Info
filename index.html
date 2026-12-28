@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daily NEPSE journal entries and clean OHLCV dataset.">
+  <meta name="color-scheme" content="light dark">
+  <title>NEPSE Auto Trade Info</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#viewer">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <a class="brand" href="#" aria-label="NEPSE Auto Trade Info home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-text">
+          <strong>NEPSE Auto Trade Info</strong>
+          <small>Daily journal &amp; clean OHLCV</small>
+        </span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <a class="top-link" href="https://github.com/DayaSah/Nepse_Auto_Trade_Info" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch theme" title="Switch theme">
+        <span id="theme-icon" aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div id="nav-overlay" class="nav-overlay" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Journal navigation">
+      <div class="sidebar-section controls">
+        <label class="field-label" for="search-input">Search journals</label>
+        <input id="search-input" class="search-input" type="search" placeholder="Date, symbol, verdict…" autocomplete="off" spellcheck="false">
+        <label class="field-label" for="filter-select">Show</label>
+        <select id="filter-select" class="filter-select">
+          <option value="all">All journals</option>
+          <option value="solid">Solid setups only</option>
+          <option value="no">No solid setup</option>
+        </select>
+        <p id="list-count" class="list-count" aria-live="polite"></p>
+      </div>
+
+      <div class="sidebar-section journal-nav">
+        <h2 class="section-title">Journal entries</h2>
+        <ul id="journal-list" class="journal-list"></ul>
+        <p id="journal-empty" class="muted-note" hidden>No journal entries yet.</p>
+      </div>
+
+      <div class="sidebar-section ohlcv-card">
+        <div class="card-head">
+          <h2 class="section-title">OHLCV dataset</h2>
+          <span class="pill">Equities only</span>
+        </div>
+        <p class="muted-note">Mutual funds, debentures &amp; bonds excluded.</p>
+        <dl class="stat-grid">
+          <div><dt>Latest</dt><dd id="stat-latest">—</dd></div>
+          <div><dt>Days</dt><dd id="stat-days">—</dd></div>
+          <div><dt>Rows</dt><dd id="stat-rows">—</dd></div>
+          <div><dt>Symbols</dt><dd id="stat-symbols">—</dd></div>
+        </dl>
+        <div class="card-links">
+          <a id="ohlcv-latest-link" class="text-link" href="#" hidden>Latest daily file</a>
+          <a id="ohlcv-symbols-link" class="text-link" href="#" hidden>Symbol names JSON</a>
+          <a id="ohlcv-readme-link" class="text-link" href="#ohlcv">OHLCV README &amp; schema</a>
+        </div>
+      </div>
+
+      <footer class="sidebar-footer">
+        <p>Data from the local NEPSE archive. For research only — not financial advice.</p>
+      </footer>
+    </aside>
+
+    <main class="main">
+      <article id="viewer" class="viewer" aria-live="polite">
+        <div id="loading" class="loading-state" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading…</p>
+        </div>
+
+        <div id="error-state" class="message-card" hidden>
+          <h1>Could not load this page</h1>
+          <p id="error-message"></p>
+          <div class="message-actions">
+            <button id="retry-btn" class="btn" type="button">Try again</button>
+            <a class="btn btn-ghost" href="https://github.com/DayaSah/Nepse_Auto_Trade_Info" target="_blank" rel="noopener noreferrer">Open GitHub repo</a>
+          </div>
+        </div>
+
+        <div id="empty-state" class="message-card" hidden>
+          <div class="empty-icon" aria-hidden="true">📈</div>
+          <h1>No journal entries yet</h1>
+          <p>The daily NEPSE review will appear here after the next post-close analysis run. OHLCV data may already be available in the sidebar.</p>
+          <a class="btn" href="#ohlcv" id="empty-ohlcv-link">View OHLCV dataset docs</a>
+        </div>
+
+        <div id="doc" hidden>
+          <header class="doc-header">
+            <p id="doc-kicker" class="doc-kicker"></p>
+            <h1 id="doc-title" class="doc-title"></h1>
+            <div class="doc-meta">
+              <span id="doc-badge" class="badge"></span>
+              <span id="doc-symbol" class="symbol-chip" hidden></span>
+              <span id="doc-path" class="doc-path"></span>
+            </div>
+            <div class="doc-actions">
+              <a id="doc-raw-link" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener noreferrer">Raw markdown</a>
+              <button id="copy-link-btn" class="btn btn-ghost btn-sm" type="button">Copy link</button>
+            </div>
+          </header>
+
+          <div id="doc-content" class="markdown"></div>
+
+          <nav id="doc-nav" class="doc-nav" aria-label="Previous and next journal">
+            <button id="prev-btn" class="btn btn-ghost" type="button"></button>
+            <button id="next-btn" class="btn btn-ghost" type="button"></button>
+          </nav>
+          <p class="key-hint">Tip: press <kbd>j</kbd>/<kbd>k</kbd> for older/newer entries and <kbd>/</kbd> to search.</p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <noscript>
+    <div class="noscript">This viewer needs JavaScript to list and render the journal Markdown files. You can still browse <a href="NepseJournal/">NepseJournal/</a> and <a href="OHLCV/">OHLCV/</a> directly.</div>
+  </noscript>
+
+  <script src="assets/markdown.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
