@@ -1,8 +1,20 @@
 {
   "schema": 1,
   "repo": "DayaSah/Nepse_Auto_Trade_Info",
-  "latest_journal": null,
-  "journals": [],
+  "latest_journal": "2026-12-28",
+  "journals": [
+    {
+      "date": "2026-12-28",
+      "path": "NepseJournal/2026-12-28.md",
+      "title": "NEPSE Daily Review — 2026-12-28",
+      "verdict": "SOLID SETUP — GBIME",
+      "solid": true,
+      "symbol": "GBIME",
+      "symbols": [
+        "GBIME"
+      ]
+    }
+  ],
   "ohlcv": {
     "latest_date": "2026-12-28",
     "first_date": "2025-01-01",
