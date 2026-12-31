@@ -1,8 +1,17 @@
 {
   "schema": 1,
   "repo": "DayaSah/Nepse_Auto_Trade_Info",
-  "latest_journal": "2026-12-29",
+  "latest_journal": "2026-12-31",
   "journals": [
+    {
+      "date": "2026-12-31",
+      "path": "NepseJournal/2026-12-31.md",
+      "title": "NEPSE Daily Review — 2026-12-31",
+      "verdict": "NO SOLID SETUP",
+      "solid": false,
+      "symbol": null,
+      "symbols": []
+    },
     {
       "date": "2026-12-29",
       "path": "NepseJournal/2026-12-29.md",
@@ -25,14 +34,14 @@
     }
   ],
   "ohlcv": {
-    "latest_date": "2026-12-29",
+    "latest_date": "2026-12-31",
     "first_date": "2025-01-01",
-    "days": 451,
-    "rows": 120223,
-    "symbols": 371,
+    "days": 452,
+    "rows": 120510,
+    "symbols": 372,
     "instruments": {
       "equity": 285,
-      "promoter": 86
+      "promoter": 87
     },
     "columns": [
       "date",
@@ -49,7 +58,7 @@
       "close_exact"
     ],
     "daily_dir": "OHLCV/daily",
-    "latest_path": "OHLCV/daily/2026-12-29.csv.gz",
+    "latest_path": "OHLCV/daily/2026-12-31.csv.gz",
     "symbol_names_path": "OHLCV/symbol_names.json",
     "readme_path": "OHLCV/README.md",
     "dates": [
@@ -503,7 +512,8 @@
       "2026-12-22",
       "2026-12-23",
       "2026-12-28",
-      "2026-12-29"
+      "2026-12-29",
+      "2026-12-31"
     ]
   }
 }
